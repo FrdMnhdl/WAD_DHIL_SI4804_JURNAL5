@@ -16,8 +16,12 @@ return new class extends Migration
          * Define the table name and its attributes/columns and their data types
          * id, title, artist, year, timestamps
          */
-        Schema::create('cassettes', function (Blueprint $table) {
-
+        Schema::create('cassette', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->string('artist');
+            $table->year('year');
+            $table->timestamps();
         });
     }
 

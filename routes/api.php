@@ -22,24 +22,24 @@ Route::middleware('auth:sanctum')->group(function () {
     /**
      * ============2================
      * user logout route
-     */
+    */
 
     /**
      * ============4================
      * bluray API routes
-     */
-
+    */
+    
     /**
      * ============5================
      * dvd API routes
-     */
-
+    */
+    
     /**
      * 
      * ============6================
      * cassette API routes
-     */
-
+    */
+    Route::apiResource('cassette', CassetteController::class);
     /**
      * ============7================
      * vhs API routes

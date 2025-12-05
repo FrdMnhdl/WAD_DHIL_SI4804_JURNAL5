@@ -13,8 +13,11 @@ class Cassette extends Model
      * Define the table name and its attributes/columns
      * the attributes are title, artist, year
      */
-    protected $table = 'cassettes';
-    protected $fillable = [
 
+    protected $table = 'cassette';
+    protected $fillable = [
+        'title',
+        'artist',
+        'year'
     ];
 }
