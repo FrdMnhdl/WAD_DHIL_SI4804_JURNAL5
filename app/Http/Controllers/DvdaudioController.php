@@ -15,8 +15,17 @@ class DvdaudioController extends Controller
      */
     public function index()
     {
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'artist' => $this->artist,
+            'year' => $this->year,
+            'timestamps' => $this->timestamps,
+        ];
         // ambil semua data dvdaudio
         // $dvdaudios = ....
+        $dvdaudios = dvdaudio::all();
+        return dvdaudioResouarce::collection($dvdaudios);
 
         // return koleksi dvdaudio
         // return ....
@@ -35,6 +44,8 @@ class DvdaudioController extends Controller
 
         if ($validator->fails()) {
             return response()->json([
+                'message' => "please check your request",
+                'errors' => $validator->errors()
                 // 'success' => false,
                 // 'errors' => ....
             ], 422);
@@ -42,6 +53,12 @@ class DvdaudioController extends Controller
 
         // Buat data dvdaudio
         // $dvdaudio = ....
+        $dvdaudio = dvdaudio::create($validator->validated());
+
+        return (new dvdaudioResource($dvvaudio))
+        ->additional(['message' => "item created successfully"])
+        ->response()
+        ->setStatuscode(201);
 
         // return dvdaudio yang dibuat sebagai resource
         // return ....
@@ -57,8 +74,10 @@ class DvdaudioController extends Controller
         // Cari data dvdaudio berdasarkan ID
         // $dvdaudio = ....
 
+        $dvdaudio = dvdaudio::find($id);
+
         if (!$dvdaudio) {
-            return response()->json([
+            return response()->json(['message' => "dvdaudio not found"
                 // 'success' => false,
                 // 'message' => ....
             ], 404);
@@ -66,6 +85,8 @@ class DvdaudioController extends Controller
 
         // return dvdaudio sebagai resource
         // return ....
+
+        return new dvdaudioResource($dvdaudio);
     }
 
     /**
@@ -76,22 +97,27 @@ class DvdaudioController extends Controller
     {
         // Request body berisi title, artist dan year
         $validator = Validator::make($request->all(), [
+            'title' => 'sometimes|string|max:255',
+            'artist' => 'sometimes|nullblade|string',
+            'year' => 'sometimes|required|integer|min:0',
             
         ]);
 
+        $dvdaudio = dvdaudio::find($id);
+
+        if (!$dvdaudio) {
+            return response()->json(['message' => 'dvdaudio not found'], 404);
+        }
         // Cari data dvdaudio berdasarkan ID
         // $dvdaudio = ....
 
-        if (!$dvdaudio) {
-            return response()->json([
+       
                 // 'success' => false,
                 // 'message' => ....
-            ], 404);
-        }
-
-
         if ($validator->fails()) {
             return response()->json([
+                'message' => 'Please check your request',
+                'error' => $validator->errors()
                 // 'success' => false,
                 // 'errors' => ....
             ], 422);
@@ -99,7 +125,12 @@ class DvdaudioController extends Controller
 
         // Update data dvdaudio
         // $dvdaudio->....
+$dvdaudio->update($validator->validated());
 
+return (new dvdaudioResource($dvdaudio))
+->additional(['message' => 'dvdaudio updated successfully'])
+->response()
+->setStatusCode(200);
         // return dvdaudio yang diupdate sebagai resource
         // return ....
     }
@@ -112,9 +143,10 @@ class DvdaudioController extends Controller
     {
         // Cari data dvdaudio berdasarkan ID
         // $dvdaudio = ....
+        $dvdaudio = dvdaudio::find($id);
 
         if (!$dvdaudio) {
-            return response()->json([
+            return response()->json(['message' => 'dvdaudio not found'
                 // 'success' => false,
                 // 'message' => ....
             ], 404);
@@ -122,7 +154,9 @@ class DvdaudioController extends Controller
 
         // Hapus data dvdaudio
         // $dvdaudio->....
+$dvdaudio->delete();
 
+return response()->json(['message' => 'dvdaudio deleted successfully'], 200);
         // return message sukses
         // return ....
     }
