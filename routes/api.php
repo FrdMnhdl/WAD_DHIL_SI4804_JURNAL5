@@ -17,6 +17,7 @@ use App\Http\Controllers\AuthController;
  */
 
 
+ Route::apiResource('blurays', BlurayController::class);
 
 Route::middleware('auth:sanctum')->group(function () {
     /**
@@ -28,6 +29,7 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============4================
      * bluray API routes
      */
+   
 
     /**
      * ============5================
