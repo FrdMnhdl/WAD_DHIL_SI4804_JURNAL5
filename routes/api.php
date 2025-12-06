@@ -16,9 +16,8 @@ use App\Http\Controllers\AuthController;
  * unprotected routes for user registration and login
  */
 
-
-
-Route::middleware('auth:sanctum')->group(function () {
+Route::apiResource('dvd', DvdController::class);
+Route::middleware('auth:sanctum')->group(function () { 
     /**
      * ============2================
      * user logout route
@@ -34,6 +33,8 @@ Route::middleware('auth:sanctum')->group(function () {
      * dvd API routes
      */
 
+    
+    
     /**
      * 
      * ============6================
